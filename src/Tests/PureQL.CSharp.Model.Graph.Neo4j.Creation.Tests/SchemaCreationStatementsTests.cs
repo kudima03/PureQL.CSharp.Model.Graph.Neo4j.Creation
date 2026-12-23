@@ -65,18 +65,16 @@ public sealed record SchemaCreationStatementsTests
     [Fact]
     public void YieldsStatementsWithoutParameters()
     {
-        Assert.All(
-            new SchemaCreationStatements(),
-            statement => Assert.Empty(statement.Parameters)
+        Assert.All(new SchemaCreationStatements(), statement =>
+            Assert.Empty(statement.Parameters)
         );
     }
 
     [Fact]
     public void YieldsOnlyIdempotentStatements()
     {
-        Assert.All(
-            new SchemaCreationStatements(),
-            statement => Assert.Contains(" IF NOT EXISTS ", statement.Text)
+        Assert.All(new SchemaCreationStatements(), statement =>
+            Assert.Contains(" IF NOT EXISTS ", statement.Text)
         );
     }
 
