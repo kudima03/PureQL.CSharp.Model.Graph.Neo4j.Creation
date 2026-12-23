@@ -15,9 +15,8 @@ public sealed record CreatedSchemaOfTests : IClassFixture<Neo4jFixture>
     [Fact]
     public void StartsWithoutSchema()
     {
-        Assert.DoesNotContain(
-            _fixture.Before,
-            item => item.Name.StartsWith("pureql_", StringComparison.Ordinal)
+        Assert.DoesNotContain(_fixture.Before, item =>
+            item.Name.StartsWith("pureql_", StringComparison.Ordinal)
         );
     }
 
